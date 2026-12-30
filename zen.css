@@ -30,7 +30,7 @@ footer{font:14.5px/1.7 'Noto Sans',system-ui,sans-serif;color:#B9C8BD;padding-to
 .nut.dac{background:#D9BD92;color:#1C2A22}.nut:hover{background:#F3DDB8;color:#1C2A22}.hang{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0 26px}
 .sang .nut{border-color:#6A4F28;color:#6A4F28}.gia{font-size:23px;color:#F3DDB8;margin:0 0 4px}.gia small{font:15px/1.6 'Noto Sans',system-ui,sans-serif;color:#B9C8BD;margin-left:10px;white-space:nowrap}
 .trang{max-width:760px;margin:auto;padding:44px 24px 60px}.trang h1{margin-bottom:8px}.phu{font:16px/1.6 'Noto Sans',system-ui,sans-serif;color:#B9C8BD;margin-bottom:28px}
-.trang.rong{max-width:1000px}label{display:block;font:600 15px/1.5 'Noto Sans',system-ui,sans-serif;margin:0 0 20px}
+.ph h3 .han{color:#F3DDB8!important}.trang.rong{max-width:1000px}label{display:block;font:600 15px/1.5 'Noto Sans',system-ui,sans-serif;margin:0 0 20px}
 input,select,textarea{display:block;width:100%;margin-top:6px;padding:12px;font:17px/1.5 'Noto Sans',system-ui,sans-serif;color:#EDE6D6;background:#1B2D25;border:1px solid #6F877A;border-radius:0}
 input:focus-visible,select:focus-visible,textarea:focus-visible,.nut:focus-visible{outline:2px solid #F3DDB8;outline-offset:2px}#bao{min-height:2em}
 footer{max-width:none;padding:44px 0 60px;margin:0}footer>div{max-width:1000px;margin:auto;padding:0 24px}footer p{max-width:760px;margin-bottom:18px}
