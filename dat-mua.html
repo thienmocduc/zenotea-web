@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Đặt trước Zen O Tea</title>
+<meta name="description" content="Phiếu đặt trước vang trà cổ thụ Zen O Tea."><meta name="theme-color" content="#12201A"><link rel="canonical" href="https://zenotea.com/dat-mua">
+<meta property="og:type" content="website"><meta property="og:locale" content="vi_VN"><meta property="og:site_name" content="Zen O Tea"><meta property="og:title" content="Đặt trước Zen O Tea"><meta property="og:description" content="Phiếu đặt trước vang trà cổ thụ Zen O Tea."><meta property="og:image" content="https://zenotea.com/og.png"><meta property="og:url" content="https://zenotea.com/dat-mua"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="./favicon.png"><link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;600&family=Noto+Sans:wght@400;600&display=swap"><link rel="stylesheet" href="./zen.css"></head><body>
+<div class="dau"><a href="./"><img src="./logo.png" alt="Zen O Tea"></a><nav aria-label="Trang"><a href="./bo-pham">Bộ phẩm</a><a href="./cua-hang">Cửa hàng</a><a href="./#lien-he">Liên hệ</a></nav></div>
+<main class="trang"><h1>Đặt trước</h1>
+<p><span>Phiếu này soạn sẵn một lá thư trong hộp thư của quý khách.</span><span>Quý khách bấm gửi lá thư ấy thì Zen O Tea mới nhận được.</span></p>
+<form id="don" novalidate>
+<label>Phẩm<select id="pham"><option value="o-vang-bo-de">Bồ Đề · 880.000₫</option><option value="o-vang-hong-tram">Hồng Trầm · 1.180.000₫</option><option value="o-vang-mau-don">Mẫu Đơn · 1.480.000₫</option><option value="o-vang-khai-thong">Khai Thông · 1.680.000₫</option><option value="o-vang-lac-hong">Lạc Hồng · 2.500.000₫</option><option value="o-vang-lao-ky">Lão Kỳ · Theo lô</option></select></label>
+<label>Số chai<input id="sl" type="number" min="1" max="99" value="1" inputmode="numeric"></label>
+<label>Họ và tên<input id="ten" autocomplete="name"></label>
+<label>Số điện thoại<input id="sdt" type="tel" autocomplete="tel"></label>
+<label>Địa chỉ nhận hàng<textarea id="dc" rows="2" autocomplete="street-address"></textarea></label>
+<label>Lời dặn<textarea id="ld" rows="2"></textarea></label>
+<button class="nut dac" type="submit">Soạn thư đặt trước</button><p id="bao" role="status" style="margin-top:20px"></p></form></main>
+<footer id="lien-he"><div><h2>Liên hệ</h2>
+<p><span>Viết cho Zen O Tea theo địa chỉ <a href="mailto:hello@zenotea.com">hello@zenotea.com</a>.</span><span>Quà tặng doanh nghiệp xin viết về <a href="mailto:b2b@zenotea.com">b2b@zenotea.com</a>.</span></p>
+<p><span>Sản phẩm là thực phẩm và không phải là thuốc.</span><span>Sản phẩm không có tác dụng thay thế thuốc chữa bệnh.</span></p>
+</div></footer>
+<script>
+const $=i=>document.getElementById(i),q=new URLSearchParams(location.search).get('pham');
+if(q&&[...$('pham').options].some(o=>o.value===q))$('pham').value=q;
+$('don').addEventListener('submit',e=>{
+  e.preventDefault();
+  const v=i=>$(i).value.trim(),bao=(c,i)=>{$('bao').textContent=c;if(i)$(i).focus();};
+  if(v('ten').length<2)return bao('Xin điền họ và tên.','ten');
+  if(!/^\+?\d{9,12}$/.test(v('sdt').replace(/[\s.()-]/g,'')))return bao('Số điện thoại chưa đúng dạng.','sdt');
+  if(v('dc').length<8)return bao('Xin điền đủ địa chỉ nhận hàng.','dc');
+  const p=$('pham').selectedOptions[0].text,sl=Math.min(99,Math.max(1,parseInt(v('sl'),10)||1));
+  const t=['Phẩm: '+p,'Số chai: '+sl,'Họ và tên: '+v('ten'),'Điện thoại: '+v('sdt'),'Địa chỉ: '+v('dc'),'Lời dặn: '+(v('ld')||'không có')].join('\r\n');
+  location.href='mailto:hello@zenotea.com?subject='+encodeURIComponent('Đặt trước O Vang '+p.split(' · ')[0])+'&body='+encodeURIComponent(t);
+  bao('Thư đã soạn trong hộp thư của quý khách. Xin bấm gửi để hoàn tất.');
+});
+</script>
+</body></html>
